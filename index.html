@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strandkeep: store a file as DNA</title>
+  <meta name="description" content="Turn a file into DNA letters, damage it, and get the file back.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'><path fill='%231a9b6c' d='M0 0h1v4H0z'/><path fill='%232c62d6' d='M1 0h1v4H1z'/><path fill='%23f0b429' d='M2 0h1v4H2z'/><path fill='%23d63f5c' d='M3 0h1v4H3z'/></svg>">
+  <link rel="stylesheet" href="web/style.css">
+  <script type="module" src="web/app.js"></script>
+</head>
+<body>
+  <header>
+    <p class="name">Strandkeep</p>
+    <h1>Store a file as DNA, break it, get it back</h1>
+    <p>Your file becomes the four letters of DNA. Everything is simulated and stays in your browser.</p>
+  </header>
+
+  <main>
+    <div class="steps">
+      <section>
+        <h2>1. Store</h2>
+        <label for="message">Message</label>
+        <textarea id="message" rows="5">DNA can hold a huge amount of data in a tiny space, and it can last for thousands of years. This message was turned into the letters A, C, G and T. Damage it on purpose, then see if it still comes back.</textarea>
+        <div class="file-row">
+          <label class="pick">Choose a file instead<input id="file" type="file"></label>
+          <span id="file-name"></span>
+          <button id="clear-file" class="plain" type="button" hidden>Remove</button>
+        </div>
+        <label for="password">Password (optional)</label>
+        <input id="password" type="password" autocomplete="off">
+        <div class="slider">
+          <label for="spares">Spare strands for every 16</label>
+          <output id="spares-value"></output>
+          <input id="spares" type="range" min="0" max="16" value="8">
+        </div>
+        <div class="actions">
+          <button id="store" type="button">Store as DNA</button>
+          <button id="save-dna" class="plain" type="button">Save DNA file</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>2. Damage</h2>
+        <div class="slider">
+          <label for="errors">Wrong letters</label>
+          <output id="errors-value"></output>
+          <input id="errors" type="range" min="0" max="3" step="0.1" value="1" data-unit="%">
+        </div>
+        <div class="slider">
+          <label for="loss">Strands lost</label>
+          <output id="loss-value"></output>
+          <input id="loss" type="range" min="0" max="50" value="5" data-unit="%">
+        </div>
+        <div class="slider">
+          <label for="copies">Copies of each strand</label>
+          <output id="copies-value"></output>
+          <input id="copies" type="range" min="1" max="20" value="10">
+        </div>
+        <button id="harm" type="button">Damage the DNA</button>
+      </section>
+
+      <section>
+        <h2>3. Recover</h2>
+        <div class="actions">
+          <button id="recover" type="button">Recover the file</button>
+          <label class="pick">Open a DNA file<input id="open-dna" type="file" accept=".fasta,.fa,.txt"></label>
+        </div>
+      </section>
+    </div>
+
+    <div class="view">
+      <p id="status" role="status"></p>
+      <div id="pool-frame">
+        <canvas id="pool" role="img" aria-label="Each row is one DNA strand and each colored cell is one letter"></canvas>
+      </div>
+      <ul class="legend">
+        <li><i class="a"></i>A</li>
+        <li><i class="c"></i>C</li>
+        <li><i class="g"></i>G</li>
+        <li><i class="t"></i>T</li>
+        <li><i class="read"></i>Read from a copy</li>
+        <li><i class="rebuilt"></i>Rebuilt from other strands</li>
+      </ul>
+      <div id="result" hidden>
+        <h2>Your file is back</h2>
+        <p id="result-name"></p>
+        <img id="result-image" alt="The recovered picture" hidden>
+        <pre id="result-text"></pre>
+        <button id="save-file" type="button">Save file</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a href="https://github.com/Alishadi26/strandkeep">Code and explanation on GitHub</a>
+  </footer>
+</body>
+</html>

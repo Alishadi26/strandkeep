@@ -1,0 +1,13 @@
+[project]
+name = "strandkeep"
+version = "1.0.0"
+description = "Store files as simulated DNA, damage them, and get them back"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.setuptools]
+packages = ["dna_storage"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
